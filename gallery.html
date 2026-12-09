@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery — Kinfield Physiotherapy</title>
+  <meta name="description" content="Photos from inside Kinfield Physiotherapy, a captioned video showing how online booking works, and a welcome message from the team.">
+  <meta name="theme-color" content="#1f5844">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/enhance.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+  <!-- header:start -->
+  <!-- Self-drawn inline SVG icons, referenced with <use href="#i-…"> (no icon library) -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><path d="M7.5 7.5h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17M7.5 7h.01M11 17v-6.5M11 13.5a3 3 0 0 1 6 0V17"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2.5 4-3.5 5.5S12 17 12 18.5a2.5 2.5 0 0 1-5 0"/><path d="M10 9a2 2 0 1 1 3.4 1.4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15.5 20a4.5 4.5 0 0 1 5.5-4.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4l-3 6M12 14l3 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c1-8 6-13 15-15-1 9-6 14-15 15z"/><path d="M5 19l8-8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ======================= Site header (same on every page) ======================= -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#1f5844"/>
+          <path d="M7 34c10-1.6 21-1.6 34 0" fill="none" stroke="#f7f3ea" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="33" cy="14.5" r="4" fill="#b04a24"/>
+          <path d="M12.5 32c.6-9.5 6.6-16.6 18-19.8-1.2 10.8-7.6 17.6-18 19.8z" fill="#f7f3ea"/>
+          <path d="M13 31.5c4.2-5.2 8.6-9.4 13.6-13" fill="none" stroke="#1f5844" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text"><span class="brand__name">Kinfield</span> <span class="brand__sub">Physiotherapy</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon nav-toggle__icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon nav-toggle__icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Home</a></li>
+          <li><a class="site-nav__link" href="services.html">Services</a></li>
+          <li><a class="site-nav__link" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li><a class="site-nav__link site-nav__link--cta" href="booking.html">Book now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- header:end -->
+
+  <main id="main">
+    <!-- ======================= Page header ======================= -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">Gallery</span>
+        <h1 id="page-title">Inside Kinfield</h1>
+        <p class="lead page-header__lead">A look around the clinic and the kind of care we offer. Select any photo to see it larger.</p>
+      </div>
+    </section>
+
+    <!-- ======================= Photo grid ======================= -->
+    <section class="section section--tight" aria-labelledby="photos-title">
+      <div class="container">
+        <h2 id="photos-title">Photos</h2>
+        <ul class="gallery-grid mt-s">
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g01-1600.jpg" data-lightbox data-caption="Our reception and waiting area" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g01-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g01-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g01-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="The clinic's calm reception desk and waiting area, with natural light and plants">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Our reception and waiting area. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g02-1600.jpg" data-lightbox data-caption="Assessing how a knee moves and where it hurts" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g02-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g02-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g02-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="A physiotherapist gently bending a client's knee on a treatment table to assess its movement">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Assessing how a knee moves. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g03-1600.jpg" data-lightbox data-caption="Testing shoulder movement before treatment" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g03-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g03-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g03-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="A physiotherapist supporting a client's arm as they raise it to test shoulder movement">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Testing shoulder movement. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g04-1600.jpg" data-lightbox data-caption="Building strength with a resistance band" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g04-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g04-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g04-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="A client pulling a resistance band while a physiotherapist checks their form">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Strength work with a resistance band. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g05-1600.jpg" data-lightbox data-caption="Clinical Pilates on the reformer" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g05-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g05-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g05-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="A client doing a controlled leg exercise on a Pilates reformer machine">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Clinical Pilates on the reformer. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g06-1600.jpg" data-lightbox data-caption="Balance training, with support when it's needed" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g06-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g06-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g06-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="An older client practising standing balance while a physiotherapist stands close by for support">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Balance training with support. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g07-1600.jpg" data-lightbox data-caption="Taping an ankle for extra support" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g07-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g07-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g07-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="A physiotherapist applying supportive tape around a client's ankle">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Taping an ankle for support. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <a class="gallery-item__link" href="images/gallery/g08-1600.jpg" data-lightbox data-caption="Getting ready for a return-to-run session" data-credit="Photo: placeholder, to be replaced">
+                <picture>
+                  <source type="image/avif" srcset="images/gallery/g08-400.avif">
+                  <source type="image/webp" srcset="images/gallery/g08-400.webp">
+                  <img class="gallery-item__img" src="images/gallery/g08-400.jpg" width="400" height="300" loading="lazy" decoding="async" alt="A runner stretching their calf against a wall before a return-to-run session">
+                </picture>
+              </a>
+              <figcaption class="gallery-item__caption">Warming up to run again. <span class="text-muted">Photo: placeholder</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= Lightbox (enhanced by gallery.js) ======================= -->
+    <dialog class="lightbox" aria-labelledby="lightbox-title">
+      <img class="lightbox__img" src="images/gallery/g01-1600.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="The clinic's calm reception desk and waiting area, with natural light and plants">
+      <div class="lightbox__bar">
+        <div class="lightbox__text" aria-live="polite">
+          <h2 class="lightbox__title" id="lightbox-title">Our reception and waiting area</h2>
+          <p class="lightbox__credit small text-muted">Photo: placeholder, to be replaced</p>
+          <p class="lightbox__counter">1 of 8</p>
+        </div>
+        <div class="lightbox__controls">
+          <button class="icon-button" type="button" data-prev><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Previous<span class="visually-hidden"> photo</span></button>
+          <button class="icon-button" type="button" data-next>Next<span class="visually-hidden"> photo</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button class="icon-button" type="button" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ======================= Video ======================= -->
+    <section class="section section--tint reveal" aria-labelledby="video-title">
+      <div class="container split">
+        <div class="flow">
+          <span class="eyebrow">Video</span>
+          <h2 id="video-title">How online booking works</h2>
+          <p>A 27-second walk-through of the three booking steps. Captions are on by default, and the video never plays by itself.</p>
+          <p><a class="button button--primary" href="booking.html">Try the booking form</a></p>
+        </div>
+        <figure class="media-figure">
+          <video controls preload="metadata" playsinline width="1280" height="720" poster="media/booking-explainer-poster.jpg">
+            <source src="media/booking-explainer.mp4" type="video/mp4">
+            <track kind="captions" src="media/booking-explainer.en.vtt" srclang="en" label="English" default>
+            <p>Your browser can't play this video. <a href="media/booking-explainer.mp4">Download the video (MP4, 342 KB)</a>.</p>
+          </video>
+          <figcaption>Video made for this site (slides and narration with a Windows text-to-speech voice). English captions included.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= Audio ======================= -->
+    <section class="section reveal" aria-labelledby="audio-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Audio</span>
+          <h2 id="audio-title">A welcome from the team</h2>
+        </div>
+        <figure class="media-figure">
+          <audio controls preload="none" src="media/welcome.mp3">
+            <a href="media/welcome.mp3">Download the welcome message (MP3, 185 KB)</a>
+          </audio>
+          <figcaption>Welcome message, 24 seconds. Recorded for this site with a Windows text-to-speech voice.</figcaption>
+        </figure>
+        <details class="transcript">
+          <summary>Read the transcript</summary>
+          <p>Hi, and welcome to Kinfield Physiotherapy in Parramatta. We are open Monday to Saturday, and you can book online at any time. If you have questions about an injury, or you need an interpreter or step-free access, just call or email us. We look forward to meeting you. Kinfield is a fictional clinic, created for a student project.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer:start -->
+  <!-- ======================= Site footer (same on every page) ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <section aria-labelledby="footer-about-title">
+          <h2 class="site-footer__heading" id="footer-about-title">Kinfield Physiotherapy</h2>
+          <p class="site-footer__about">Friendly, evidence-based physiotherapy in Parramatta for people of every age and ability.</p>
+          <ul class="social">
+            <li><a class="social__link" href="https://www.instagram.com/"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span class="visually-hidden">Instagram home page (Kinfield is fictional, so it has no account)</span></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg><span class="visually-hidden">Facebook home page (Kinfield is fictional, so it has no account)</span></a></li>
+            <li><a class="social__link" href="https://www.linkedin.com/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="visually-hidden">LinkedIn home page (Kinfield is fictional, so it has no account)</span></a></li>
+          </ul>
+        </section>
+        <nav aria-label="Footer">
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Home</a></li>
+            <li><a class="site-footer__link" href="services.html">Services and prices</a></li>
+            <li><a class="site-footer__link" href="booking.html">Book an appointment</a></li>
+            <li><a class="site-footer__link" href="gallery.html" aria-current="page">Gallery</a></li>
+            <li><a class="site-footer__link" href="about.html">About us</a></li>
+            <li><a class="site-footer__link" href="contact.html">Contact us</a></li>
+            <li><a class="site-footer__link" href="privacy.html">Privacy note</a></li>
+            <li><a class="site-footer__link" href="credits.html">Media credits</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-visit-title">
+          <h2 class="site-footer__heading" id="footer-visit-title">Visit or call</h2>
+          <address>
+            <p>Level 1, 27 Tallowwood Lane<br>Parramatta NSW 2150</p>
+            <p><a href="tel:+61255504821">(02) 5550 4821</a></p>
+            <p><a href="mailto:hello@kinfield-physio.example">hello@kinfield-physio.example</a></p>
+          </address>
+        </section>
+        <section aria-labelledby="footer-hours-title">
+          <h2 class="site-footer__heading" id="footer-hours-title">Opening hours</h2>
+          <dl class="hours">
+            <dt>Monday to Friday</dt>
+            <dd><time datetime="07:30">7:30 am</time> to <time datetime="18:30">6:30 pm</time></dd>
+            <dt>Saturday</dt>
+            <dd><time datetime="08:00">8:00 am</time> to <time datetime="13:00">1:00 pm</time></dd>
+            <dt>Sunday</dt>
+            <dd>Closed</dd>
+            <dt>Public holidays</dt>
+            <dd>Closed</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="site-footer__legal">
+        <p class="site-footer__fiction">Fictional business created for ICT726 at KOI — no real bookings are made.</p>
+        <p>&copy; <span data-year>2026</span> Kinfield Physiotherapy (fictional)</p>
+      </div>
+    </div>
+  </footer>
+  <!-- footer:end -->
+</body>
+</html>
