@@ -314,6 +314,17 @@ strong {
   list-style: none;
 }
 
+/* Cards in a grid stretch to the full row height, so their buttons line up */
+.grid > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid > li > .card,
+.grid > li > .team-card {
+  flex: 1;
+}
+
 /* Two-column split used by several pages from 64em */
 .split {
   display: grid;
@@ -898,6 +909,12 @@ strong {
   color: var(--color-on-dark-muted);
 }
 
+/* Links inside the band's text must be light on the dark green (buttons keep their own colours) */
+.cta-band p a {
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
 /* ---- 5.11 Footer -------------------------------------------------------- */
 .site-footer {
   --color-focus: var(--color-bg);
@@ -946,8 +963,18 @@ strong {
   margin-top: var(--space-2xs);
 }
 
+/* In the narrow footer column, each day sits above its hours */
+.site-footer .hours {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
 .site-footer .hours dd {
   color: var(--color-on-dark-muted);
+}
+
+.site-footer .hours dd + dt {
+  margin-top: var(--space-2xs);
 }
 
 .social {
@@ -1041,6 +1068,11 @@ strong {
 
 .form-step__legend + * {
   clear: both;
+}
+
+.form-step__legend .field__required {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
 }
 
 .form-step__number {
