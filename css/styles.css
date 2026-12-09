@@ -952,6 +952,7 @@ strong {
 .site-footer__list a {
   display: inline-flex;
   align-items: center;
+  min-width: var(--target-min);
   min-height: var(--target-min);
 }
 
