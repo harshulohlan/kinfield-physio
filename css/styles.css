@@ -1067,7 +1067,8 @@ strong {
   font-weight: 700;
 }
 
-.field__optional {
+.field__optional,
+.field__required {
   font-weight: 400;
   color: var(--color-ink-muted);
 }
@@ -1988,5 +1989,10 @@ textarea.input {
 
   a[href^="http"]::after {
     content: " (" attr(href) ")";
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an appointment — Kinfield Physiotherapy</title>
+  <meta name="description" content="Book a physiotherapy appointment at Kinfield Physiotherapy in three steps: choose a service, pick a day and time, and add your details. A fictional demo: nothing is sent.">
+  <meta name="theme-color" content="#1f5844">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/enhance.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/form-validation.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <!-- header:start -->
+  <!-- Self-drawn inline SVG icons, referenced with <use href="#i-…"> (no icon library) -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><path d="M7.5 7.5h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17M7.5 7h.01M11 17v-6.5M11 13.5a3 3 0 0 1 6 0V17"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2.5 4-3.5 5.5S12 17 12 18.5a2.5 2.5 0 0 1-5 0"/><path d="M10 9a2 2 0 1 1 3.4 1.4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15.5 20a4.5 4.5 0 0 1 5.5-4.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4l-3 6M12 14l3 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c1-8 6-13 15-15-1 9-6 14-15 15z"/><path d="M5 19l8-8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ======================= Site header (same on every page) ======================= -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#1f5844"/>
+          <path d="M7 34c10-1.6 21-1.6 34 0" fill="none" stroke="#f7f3ea" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="33" cy="14.5" r="4" fill="#b04a24"/>
+          <path d="M12.5 32c.6-9.5 6.6-16.6 18-19.8-1.2 10.8-7.6 17.6-18 19.8z" fill="#f7f3ea"/>
+          <path d="M13 31.5c4.2-5.2 8.6-9.4 13.6-13" fill="none" stroke="#1f5844" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text"><span class="brand__name">Kinfield</span> <span class="brand__sub">Physiotherapy</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon nav-toggle__icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon nav-toggle__icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Home</a></li>
+          <li><a class="site-nav__link" href="services.html">Services</a></li>
+          <li><a class="site-nav__link" href="gallery.html">Gallery</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li><a class="site-nav__link site-nav__link--cta" href="booking.html" aria-current="page">Book now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- header:end -->
+
+  <main id="main">
+    <!-- ======================= Page header ======================= -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">Online booking</span>
+        <h1 id="page-title" tabindex="-1">Book an appointment</h1>
+        <p class="lead page-header__lead">Choose a service, pick a time and add your details. It takes about two minutes.</p>
+        <p class="notice mt-s"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><strong>This is a demonstration.</strong> Nothing you type is stored or sent, and the available times are simulated.</span></p>
+      </div>
+    </section>
+
+    <div class="section section--tight">
+      <div class="container">
+        <noscript>
+          <p class="notice notice--error">Online booking needs JavaScript to show available times. Please call us on (02) 5550 4821 or email hello@kinfield-physio.example and we will find a time with you.</p>
+        </noscript>
+
+        <div class="booking-layout" data-booking-layout>
+          <!-- method="dialog": a form outside a <dialog> is never submitted (HTML spec), so even
+               without JavaScript nothing typed here can leave the browser. booking.js handles
+               a valid submit and shows the confirmation. -->
+          <form class="form" id="booking-form" method="dialog" aria-labelledby="page-title" data-booking-form data-validate>
+            <div class="error-summary" tabindex="-1" role="alert" aria-labelledby="booking-errors-title" data-error-summary hidden>
+              <h2 class="error-summary__title" id="booking-errors-title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>There's a problem</h2>
+              <ul class="error-summary__list"></ul>
+            </div>
+
+            <!-- ---------- Step 1: service and practitioner ---------- -->
+            <fieldset class="form-step" data-group="service" data-required data-msg-required="Choose a service.">
+              <legend class="form-step__legend"><span class="form-step__number">Step 1 of 3</span> Choose a service <span class="field__required">(required)</span></legend>
+              <ul class="choice-cards">
+                <li class="choice-card">
+                  <input class="choice-card__input" type="radio" id="service-initial-assessment" name="service" value="initial-assessment" required>
+                  <label class="choice-card__label" for="service-initial-assessment">
+                    <span class="choice-card__title">Initial Assessment</span>
+                    <span class="choice-card__meta">60 minutes · $125</span>
+                  </label>
+                </li>
+                <li class="choice-card">
+                  <input class="choice-card__input" type="radio" id="service-follow-up" name="service" value="follow-up">
+                  <label class="choice-card__label" for="service-follow-up">
+                    <span class="choice-card__title">Follow-up Treatment</span>
+                    <span class="choice-card__meta">30 minutes · $95</span>
+                  </label>
+                </li>
+                <li class="choice-card">
+                  <input class="choice-card__input" type="radio" id="service-sports-injury" name="service" value="sports-injury">
+                  <label class="choice-card__label" for="service-sports-injury">
+                    <span class="choice-card__title">Sports Injury Rehab</span>
+                    <span class="choice-card__meta">45 minutes · $115</span>
+                  </label>
+                </li>
+                <li class="choice-card">
+                  <input class="choice-card__input" type="radio" id="service-clinical-pilates" name="service" value="clinical-pilates">
+                  <label class="choice-card__label" for="service-clinical-pilates">
+                    <span class="choice-card__title">Clinical Pilates (1:1)</span>
+                    <span class="choice-card__meta">45 minutes · $100</span>
+                  </label>
+                </li>
+                <li class="choice-card">
+                  <input class="choice-card__input" type="radio" id="service-post-surgery" name="service" value="post-surgery">
+                  <label class="choice-card__label" for="service-post-surgery">
+                    <span class="choice-card__title">Post-Surgery Rehab</span>
+                    <span class="choice-card__meta">45 minutes · $115</span>
+                  </label>
+                </li>
+                <li class="choice-card">
+                  <input class="choice-card__input" type="radio" id="service-telehealth" name="service" value="telehealth">
+                  <label class="choice-card__label" for="service-telehealth">
+                    <span class="choice-card__title">Telehealth Check-in</span>
+                    <span class="choice-card__meta">30 minutes · $80 · by video</span>
+                  </label>
+                </li>
+              </ul>
+
+              <fieldset class="choice-group">
+                <legend class="choice-group__legend">Who would you like to see?</legend>
+                <p class="field__hint" data-practitioner-hint>Choose a service to see who offers it.</p>
+                <ul class="choices">
+                  <li><label class="choice"><input class="choice__input" type="radio" name="practitioner" value="any" checked> No preference (first available)</label></li>
+                  <li><label class="choice"><input class="choice__input" type="radio" name="practitioner" value="priya"> Priya Raman, Senior Physiotherapist</label></li>
+                  <li><label class="choice"><input class="choice__input" type="radio" name="practitioner" value="daniel"> Daniel Okafor, Physiotherapist</label></li>
+                  <li><label class="choice"><input class="choice__input" type="radio" name="practitioner" value="mei"> Mei Chen, Physiotherapist and Clinical Pilates instructor</label></li>
+                  <li><label class="choice"><input class="choice__input" type="radio" name="practitioner" value="rami"> Rami Haddad, Physiotherapist</label></li>
+                </ul>
+              </fieldset>
+            </fieldset>
+
+            <!-- ---------- Step 2: date and time ---------- -->
+            <fieldset class="form-step">
+              <legend class="form-step__legend"><span class="form-step__number">Step 2 of 3</span> Choose a date and time</legend>
+              <div class="field">
+                <label class="field__label" for="booking-date">Date <span class="field__required">(required)</span></label>
+                <p class="field__hint" id="booking-date-hint">We're open Monday to Saturday. You can book up to 60 days ahead.</p>
+                <input class="input" type="date" id="booking-date" name="date" required autocomplete="off" aria-describedby="booking-date-hint" data-msg-required="Choose a date for your appointment.">
+              </div>
+              <fieldset class="choice-group" data-group="time" data-required data-focus-target="booking-date" data-msg-required="Choose one of the available times.">
+                <legend class="choice-group__legend">Time, in Sydney time <span class="field__required">(required)</span></legend>
+                <p class="field__hint" role="status" data-slot-status>Choose a service and a date to see the available times.</p>
+                <div class="slot-groups" data-slots></div>
+              </fieldset>
+            </fieldset>
+
+            <!-- ---------- Step 3: contact details ---------- -->
+            <fieldset class="form-step">
+              <legend class="form-step__legend"><span class="form-step__number">Step 3 of 3</span> Your details</legend>
+              <div class="field">
+                <label class="field__label" for="booking-name">Full name <span class="field__required">(required)</span></label>
+                <input class="input" type="text" id="booking-name" name="name" required maxlength="80" autocomplete="name" data-msg-required="Enter your full name.">
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-email">Email <span class="field__required">(required)</span></label>
+                <p class="field__hint" id="booking-email-hint">We would send your confirmation here. In this demo, nothing is sent.</p>
+                <input class="input" type="email" id="booking-email" name="email" required maxlength="120" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="booking-email-hint" data-msg-required="Enter your email address." data-msg-type="Enter an email address in the format name@example.com." data-msg-pattern="Enter an email address in the format name@example.com.">
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-mobile">Mobile number <span class="field__required">(required)</span></label>
+                <p class="field__hint" id="booking-mobile-hint">An Australian mobile number, for example 0491 570 156.</p>
+                <input class="input" type="tel" id="booking-mobile" name="mobile" required maxlength="16" autocomplete="tel" inputmode="tel" pattern="(\+61 ?|0)4[0-9]{2} ?[0-9]{3} ?[0-9]{3}" aria-describedby="booking-mobile-hint" data-msg-required="Enter your mobile number." data-msg-pattern="Enter an Australian mobile number, like 0491 570 156.">
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-notes">Anything we should know? <span class="field__optional">(optional)</span></label>
+                <p class="field__hint" id="booking-notes-hint">For example an injury, a recent operation or any access needs.</p>
+                <textarea class="input" id="booking-notes" name="notes" rows="4" maxlength="500" autocomplete="off" aria-describedby="booking-notes-hint booking-notes-counter" data-counter="booking-notes-counter" data-msg-maxlength="Use 500 characters or fewer."></textarea>
+                <p class="counter" id="booking-notes-counter">0 of 500 characters</p>
+                <p class="visually-hidden" id="booking-notes-counter-live" aria-live="polite"></p>
+              </div>
+              <fieldset class="choice-group" data-group="client-type" data-required data-msg-required="Tell us whether you've visited Kinfield before.">
+                <legend class="choice-group__legend">Have you visited Kinfield before? <span class="field__required">(required)</span></legend>
+                <ul class="choices choices--inline">
+                  <li><label class="choice"><input class="choice__input" type="radio" id="client-new" name="client-type" value="new" required> No, I'm new</label></li>
+                  <li><label class="choice"><input class="choice__input" type="radio" id="client-returning" name="client-type" value="returning"> Yes, I've been before</label></li>
+                </ul>
+              </fieldset>
+              <div class="field">
+                <label class="choice" for="booking-consent">
+                  <input class="choice__input" type="checkbox" id="booking-consent" name="consent" required data-msg-required="Tick the box to confirm you've read the privacy note.">
+                  <span>I've read the <a href="privacy.html">privacy note</a> and understand this demo does not store or send my details. <span class="field__required">(required)</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form__actions">
+              <button class="button button--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Confirm booking</button>
+            </div>
+          </form>
+
+          <!-- ---------- Live summary and policy ---------- -->
+          <aside class="booking-layout__aside" aria-labelledby="summary-title">
+            <div class="summary">
+              <h2 class="summary__title" id="summary-title">Your booking</h2>
+              <dl class="summary__list" aria-live="polite">
+                <dt>Service</dt>
+                <dd data-sum-service>Not chosen yet</dd>
+                <dt>Length</dt>
+                <dd data-sum-length>Not chosen yet</dd>
+                <dt>Price</dt>
+                <dd data-sum-price>Not chosen yet</dd>
+                <dt>With</dt>
+                <dd data-sum-with>No preference</dd>
+                <dt>Date</dt>
+                <dd data-sum-date>Not chosen yet</dd>
+                <dt>Time</dt>
+                <dd data-sum-time>Not chosen yet</dd>
+              </dl>
+              <p class="summary__note"><span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Availability is simulated</span></p>
+            </div>
+            <details class="faq__item mt-s">
+              <summary class="faq__question">Cancellation policy<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <div class="faq__answer">
+                <p>You can change or cancel for free up to 24 hours before your appointment. Later changes may cost half the appointment fee.</p>
+                <p class="mt-s small text-muted">An illustrative policy for a fictional clinic.</p>
+              </div>
+            </details>
+          </aside>
+        </div>
+
+        <!-- ---------- Confirmation (shown after a valid booking) ---------- -->
+        <section class="confirmation" aria-labelledby="confirm-title" data-confirmation hidden>
+          <h2 id="confirm-title" tabindex="-1">You're booked in, <span data-conf-name>there</span></h2>
+          <p>Your reference is <strong class="confirmation__ref" data-conf-ref>KIN-0000</strong></p>
+          <dl class="summary__list">
+            <dt>Service</dt>
+            <dd data-conf-service></dd>
+            <dt>With</dt>
+            <dd data-conf-with></dd>
+            <dt>When</dt>
+            <dd data-conf-when></dd>
+            <dt>Where</dt>
+            <dd data-conf-where></dd>
+          </dl>
+          <p class="notice notice--success"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Nothing has been stored or sent. Kinfield is a fictional clinic, so no appointment exists and no email will arrive.</span></p>
+          <div class="button-group">
+            <button class="button button--primary" type="button" data-add-calendar><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Add to calendar (.ics)</button>
+            <button class="button button--secondary" type="button" data-new-booking>Make another booking</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- footer:start -->
+  <!-- ======================= Site footer (same on every page) ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <section aria-labelledby="footer-about-title">
+          <h2 class="site-footer__heading" id="footer-about-title">Kinfield Physiotherapy</h2>
+          <p class="site-footer__about">Friendly, evidence-based physiotherapy in Parramatta for people of every age and ability.</p>
+          <ul class="social">
+            <li><a class="social__link" href="https://www.instagram.com/"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span class="visually-hidden">Instagram home page (Kinfield is fictional, so it has no account)</span></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg><span class="visually-hidden">Facebook home page (Kinfield is fictional, so it has no account)</span></a></li>
+            <li><a class="social__link" href="https://www.linkedin.com/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="visually-hidden">LinkedIn home page (Kinfield is fictional, so it has no account)</span></a></li>
+          </ul>
+        </section>
+        <nav aria-label="Footer">
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Home</a></li>
+            <li><a class="site-footer__link" href="services.html">Services and prices</a></li>
+            <li><a class="site-footer__link" href="booking.html" aria-current="page">Book an appointment</a></li>
+            <li><a class="site-footer__link" href="gallery.html">Gallery</a></li>
+            <li><a class="site-footer__link" href="about.html">About us</a></li>
+            <li><a class="site-footer__link" href="contact.html">Contact us</a></li>
+            <li><a class="site-footer__link" href="privacy.html">Privacy note</a></li>
+            <li><a class="site-footer__link" href="credits.html">Media credits</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-visit-title">
+          <h2 class="site-footer__heading" id="footer-visit-title">Visit or call</h2>
+          <address>
+            <p>Level 1, 27 Tallowwood Lane<br>Parramatta NSW 2150</p>
+            <p><a href="tel:+61255504821">(02) 5550 4821</a></p>
+            <p><a href="mailto:hello@kinfield-physio.example">hello@kinfield-physio.example</a></p>
+          </address>
+        </section>
+        <section aria-labelledby="footer-hours-title">
+          <h2 class="site-footer__heading" id="footer-hours-title">Opening hours</h2>
+          <dl class="hours">
+            <dt>Monday to Friday</dt>
+            <dd><time datetime="07:30">7:30 am</time> to <time datetime="18:30">6:30 pm</time></dd>
+            <dt>Saturday</dt>
+            <dd><time datetime="08:00">8:00 am</time> to <time datetime="13:00">1:00 pm</time></dd>
+            <dt>Sunday</dt>
+            <dd>Closed</dd>
+            <dt>Public holidays</dt>
+            <dd>Closed</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="site-footer__legal">
+        <p class="site-footer__fiction">Fictional business created for ICT726 at KOI — no real bookings are made.</p>
+        <p>&copy; <span data-year>2026</span> Kinfield Physiotherapy (fictional)</p>
+      </div>
+    </div>
+  </footer>
+  <!-- footer:end -->
+</body>
+</html>
