@@ -10,7 +10,7 @@ A static website for **Kinfield Physiotherapy**, a *fictional* physiotherapy cli
 
 - **Directly:** open `index.html` in a browser. Everything works from the file system. The one exception is Chrome, which blocks video caption files on `file://` URLs, so captions there need a server or the live site.
 - **On a local server:** run `python -m http.server` in this folder, then go to <http://localhost:8000/>.
-- **Live:** GitHub Pages (the link will be added after deployment).
+- **Live:** <https://harshulohlan.github.io/kinfield-physio/>, hosted on GitHub Pages from the `main` branch. The source is at <https://github.com/harshulohlan/kinfield-physio>.
 
 ## What's inside
 
