@@ -1,0 +1,15 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Dev tooling lives in ../tools, never inside the deployed site
+node_modules/
+package.json
+package-lock.json
+*.log

@@ -1,0 +1,13 @@
+# Keep line endings consistent (LF) in the repository and working tree
+* text=auto eol=lf
+
+# Media is binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.avif binary
+*.mp4  binary
+*.webm binary
+*.mp3  binary
+*.woff2 binary
