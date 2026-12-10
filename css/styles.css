@@ -6,9 +6,10 @@
    Contents: 1 Custom properties · 2 Reset/base · 3 Typography · 4 Layout ·
              5 Components · 6 Page-specific · 7 Utilities · 8 Motion and
              reduced motion · 9 Print
-   Approach: Mobile-first. Breakpoints use min-width in em: 40em, 48em, 64em,
-             80em. Class names follow BEM (block__element--modifier); IDs are
-             never used as styling hooks. CSS3 features are tagged "CSS3:".
+   Approach: Mobile-first. Breakpoints use min-width in em: 40em, 48em and
+             64em, plus min-height: 30em for the sticky header. Class names
+             follow BEM (block__element--modifier); IDs are never used as
+             styling hooks. CSS3 features are tagged "CSS3:".
    ========================================================================== */
 
 
