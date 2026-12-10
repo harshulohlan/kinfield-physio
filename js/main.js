@@ -68,6 +68,7 @@
     }
     var ticking = false;
 
+    /** Adds the header shadow once the page has scrolled (runs at most once per frame). */
     function update() {
       header.classList.toggle('is-scrolled', window.scrollY > 8);
       ticking = false;
@@ -94,6 +95,7 @@
     }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /** Shows every section at once (reduced motion preferred, or no IntersectionObserver). */
     function showAll() {
       Array.prototype.forEach.call(items, function (item) {
         item.classList.add('is-visible');

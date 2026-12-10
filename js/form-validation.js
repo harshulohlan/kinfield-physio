@@ -318,6 +318,7 @@
         return;
       }
 
+      /** Updates the character counter; when `announce` is true, also updates the screen-reader live text. */
       function update(announce) {
         var max = field.getAttribute('maxlength');
         var min = field.getAttribute('minlength');

@@ -139,17 +139,20 @@
     })[0] || null;
   }
 
+  /** @returns {object|null} the practitioner with this id in js/data.js, or null */
   function practitionerById(id) {
     return SITE.practitioners.filter(function (person) {
       return person.id === id;
     })[0] || null;
   }
 
+  /** @returns {string} the value of the checked radio button called `name`, or "" if none is checked */
   function checkedValue(name) {
     var checked = form.querySelector('input[name="' + name + '"]:checked');
     return checked ? checked.value : '';
   }
 
+  /** @returns {object|null} the service chosen in step 1, or null */
   function currentService() {
     return serviceById(checkedValue('service'));
   }
@@ -285,6 +288,7 @@
     return node;
   }
 
+  /** Builds the tick icon shown on the selected time slot (decorative, hidden from screen readers). */
   function tickIcon() {
     var svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('class', 'icon slot__tick');
@@ -457,6 +461,7 @@
   /** Folds an iCalendar line to 75 octets (continuation lines start with a space). */
   function foldLine(line) {
     var encoder = typeof TextEncoder === 'function' ? new TextEncoder() : null;
+    /** @returns {number} the length of `text` in UTF-8 bytes (octets), as RFC 5545 counts it */
     var size = function (text) {
       return encoder ? encoder.encode(text).length : text.length;
     };
