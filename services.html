@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/enhance.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/faq.js" defer></script>
 </head>
 <body>
   <!-- header:start -->
@@ -224,13 +225,26 @@
       </div>
     </section>
 
-    <!-- ======================= FAQ (details / summary) ======================= -->
+    <!-- ======================= FAQ (details / summary; search and "Expand all" added by js/faq.js) ======================= -->
     <section class="section section--tint reveal" aria-labelledby="faq-title">
       <div class="container">
         <div class="section__header">
           <h2 id="faq-title">Common questions</h2>
+          <p>Ten quick answers about bookings, costs and getting here.</p>
         </div>
-        <div class="faq">
+        <!-- Shown only when JavaScript runs; without it every question still opens on its own -->
+        <div class="faq-tools" data-faq-tools hidden>
+          <div class="faq-tools__row">
+            <div class="field faq-tools__search">
+              <label class="field__label" for="faq-search">Search the questions</label>
+              <span class="field__hint" id="faq-search-hint">Try a word such as "parking", "Medicare" or "Saturday".</span>
+              <input class="input" id="faq-search" type="search" autocomplete="off" spellcheck="false" aria-describedby="faq-search-hint" aria-controls="faq-list">
+            </div>
+            <button class="button button--secondary faq-tools__toggle" type="button" aria-controls="faq-list" data-faq-toggle>Expand all</button>
+          </div>
+          <p class="faq-tools__status" role="status" data-faq-status></p>
+        </div>
+        <div class="faq" id="faq-list">
           <details class="faq__item">
             <summary class="faq__question">Do I need a referral?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
             <div class="faq__answer"><p>No. You can book directly. If your doctor has written a referral, please bring it along.</p></div>
@@ -250,6 +264,26 @@
           <details class="faq__item">
             <summary class="faq__question">Do you see children?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
             <div class="faq__answer"><p>Yes, from age eight, with a parent or carer at every appointment.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Are you open on Saturdays?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <div class="faq__answer"><p>Yes, from 8:00 am to 1:00 pm. On weekdays we are open from 7:30 am to 6:30 pm. We are closed on Sundays and NSW public holidays.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Can I claim on my private health fund?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <div class="faq__answer"><p>At a real clinic, yes, if your extras cover includes physiotherapy: you would claim on the spot with your card. Kinfield is fictional, so no payments or claims are processed.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Does Medicare cover physiotherapy?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <div class="faq__answer"><p>Only in some cases. If your GP has made a care plan for a chronic condition, Medicare can pay part of the cost of a limited number of visits each year. Bring the GP's referral with you.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Where can I park, and is there step-free access?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <div class="faq__answer"><p>There is two-hour street parking, and a public car park on the next block. The entrance is step-free, with a lift to Level 1 and an accessible toilet. See the <a href="contact.html#find-us">directions on the contact page</a>.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">How many sessions will I need?<svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <div class="faq__answer"><p>It depends on the problem and your goals. Your physiotherapist will suggest a plan at your first visit and review it each time, so you always know what comes next.</p></div>
           </details>
         </div>
       </div>

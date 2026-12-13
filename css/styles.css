@@ -1479,6 +1479,30 @@ textarea.input {
   padding: 0 var(--space-m) var(--space-m);
 }
 
+/* FAQ search and "Expand all" (Services page; shown by js/faq.js) */
+.faq-tools {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-m);
+}
+
+.faq-tools__row {
+  display: flex;
+  flex-wrap: wrap; /* stacks on narrow screens without a breakpoint */
+  align-items: flex-end;
+  gap: var(--space-s);
+}
+
+.faq-tools__search {
+  flex: 1 1 18rem;
+}
+
+/* Kept in the page even when empty, so screen readers announce each new count */
+.faq-tools__status {
+  margin: 0;
+  font-weight: 700;
+}
+
 /* ---- 5.15 Multi-column list --------------------------------------------- */
 .columns-list {
   columns: 1; /* CSS3: multi-column */

@@ -24,7 +24,7 @@ A static website for **Kinfield Physiotherapy**, a *fictional* physiotherapy cli
 | `contact.html` | Contact details, opening hours, directions, contact form |
 | `privacy.html`, `credits.html`, `404.html` | Privacy note, media credits, page not found |
 | `css/styles.css` | The only stylesheet (mobile-first; CSS3 features tagged `CSS3:`) |
-| `js/` | `enhance.js`, `main.js`, `data.js`, `form-validation.js`, `booking.js`, `contact-form.js`, `gallery.js` |
+| `js/` | `enhance.js`, `main.js`, `data.js`, `form-validation.js`, `booking.js`, `contact-form.js`, `faq.js`, `gallery.js` |
 | `images/`, `media/`, `fonts/` | Optimised images (AVIF/WebP/JPEG), video and audio with captions, self-hosted fonts with their licences |
 
 ## Standards
